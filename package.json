@@ -1,0 +1,14 @@
+{
+  "name": "technical-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "tsc -p samples/tsconfig.json && node --test dist/samples/numerology-app/calculation.test.js dist/samples/SouCraft-Apotheca/client/src/lib/checkout-status.test.js samples/vr-temple/tests/commands.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.0",
+    "typescript": "5.9.3"
+  }
+}
