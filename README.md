@@ -1,6 +1,6 @@
 # Corina Seidl | Technical portfolio
 
-**[Try the Operations OS demo](https://corinaseidl.com/operations-os-demo)** · Run a workflow through readiness, execution, and verification in your browser.
+**[Try the Operations OS demo](https://corinaseidl.com/operations-os-demo)** · Run the public Python kernel and its 17 tests in your browser.
 
 **Technical Chief of Staff · Founder · Hands-on systems builder**
 
@@ -10,7 +10,7 @@ I build APIs and workflows that make evidence, approvals, and execution traceabl
 
 | Project | What I built | How to verify |
 | --- | --- | --- |
-| **Operations OS** | A Python orchestration kernel with injectable adapters, readiness checks, verification, and cleanup. | [Try the browser simulation](https://corinaseidl.com/operations-os-demo) with synthetic scenarios, [read the Python kernel](samples/operations-os/scripts/operations_kernel.py) or [inspect the tests](samples/operations-os/tests/test_operations_kernel.py). The tests exercise failure paths and confirm completion only after evidence is recorded. |
+| **Operations OS** | A Python orchestration kernel with injectable adapters, readiness checks, verification, and cleanup. | [Run the Python kernel in your browser](https://corinaseidl.com/operations-os-demo) with adjustable synthetic inputs and inspect the execution trace and returned JSON, [read the Python kernel](samples/operations-os/scripts/operations_kernel.py) or [inspect the tests](samples/operations-os/tests/test_operations_kernel.py). The tests exercise failure paths and confirm completion only after evidence is recorded. |
 | **TrueChoice Product Intelligence MCP** | A TypeScript MCP interface for source-attributed product lookup and structured search. | [Clone the public demo](https://github.com/CorinaSeidl/truechoice-mcp-demo) and run `npm ci && npm test`. The client starts the server, discovers tools, retrieves evidence, and checks a missing-record response. |
 | **TrueChoice Pipeline** | A source-linked product data model with versioned contracts and deterministic publication. | [Watch the 40-second synthetic walkthrough](TrueChoice_Pipeline_Synthetic_Walkthrough.mp4?raw=true) or [read the case study](pipeline.md). The demo shows a refused projection, preserved provenance, and stable hashes on replay. |
 
