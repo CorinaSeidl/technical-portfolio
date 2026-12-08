@@ -14,6 +14,12 @@ I build internal tools, workflow automation, and agent integrations for founder-
 
 The public demos use synthetic inputs. The 85% figure is from the separate PostgreSQL feedback workflow at Church of Ambrosia.
 
+### MCP server in action
+
+![Actual MCP protocol test output showing synthetic oat-product evidence, its source page and lot scope, an evidence gap, and a structured missing-record error](assets/mcp-server-in-action.png)
+
+The public test client connects over stdio and calls the same lookup and search tools an AI application can discover. [Run the protocol test](https://github.com/CorinaSeidl/truechoice-mcp-demo#run-the-protocol-walkthrough).
+
 ## More engineering evidence
 
 | Project | What to review |
