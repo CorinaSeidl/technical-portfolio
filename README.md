@@ -1,24 +1,18 @@
-# Corina Seidl | Technical portfolio
+# Corina Seidl | Technical BizOps portfolio
 
-**[Try the Operations OS demo](https://corinaseidl.com/operations-os-demo)** · Run the public Python kernel and its 17 tests in your browser.
+I build internal tools, workflow automation, and agent integrations for founder-led teams. At Church of Ambrosia, a PostgreSQL tagging pipeline I built cut manual feedback review time by **85%**. At TrueChoice Index, I built the first TypeScript API and Model Context Protocol (MCP) server so AI agents could look up source-linked product evidence.
 
-**Technical Chief of Staff · Founder · Hands-on systems builder**
+[Portfolio website](https://corinaseidl.com) · [LinkedIn](https://www.linkedin.com/in/corina-seidl/)
 
-[Portfolio website](https://corinaseidl.com) · [LinkedIn](https://www.linkedin.com/in/corina-seidl/) · [GitHub profile](https://github.com/CorinaSeidl)
+## Start with a demo
 
-I build APIs and workflows that make evidence, approvals, and execution traceable. At TrueChoice Index, I designed the source-linked product record and built the first TypeScript API and MCP server.
-
-My focus is technical business operations: translating operational requirements into auditable workflows, agent-accessible services, and practical internal tools. The projects below show implementation evidence, not just technology lists.
-
-## Start here
-
-| Project | What I built | How to verify |
+| Business problem | What I built | What you can verify |
 | --- | --- | --- |
-| **Operations OS** | A Python orchestration kernel with injectable adapters, readiness checks, verification, and cleanup. | [Run the Python kernel in your browser](https://corinaseidl.com/operations-os-demo) with adjustable synthetic inputs and inspect the execution trace and returned JSON, [read the Python kernel](samples/operations-os/scripts/operations_kernel.py) or [inspect the tests](samples/operations-os/tests/test_operations_kernel.py). The tests exercise failure paths and confirm completion only after evidence is recorded. |
-| **TrueChoice Product Intelligence MCP** | A TypeScript MCP interface for source-attributed product lookup and structured search. | [Clone the public demo](https://github.com/CorinaSeidl/truechoice-mcp-demo) and run `npm ci && npm test`. The client starts the server, discovers tools, retrieves evidence, and checks a missing-record response. |
-| **TrueChoice Pipeline** | A source-linked product data model with versioned contracts and deterministic publication. | [Run the synthetic replay](pipeline.md) or [watch the two-minute walkthrough](Pipeline_Replay_Walkthrough.mp4?raw=true). See a version publish, then watch the release gate reject a revised record with stale approval. |
+| **Operations OS** · A release can report success even when the destination fails its acceptance check. | A Python workflow engine that checks prerequisites, verifies the destination, and records the outcome. | [Run the browser demo](https://corinaseidl.com/operations-os-demo). Compare an accepted release with a rejected one and inspect the cleanup and audit record. [Python source](samples/operations-os/scripts/operations_kernel.py) · [Tests](samples/operations-os/tests/test_operations_kernel.py) |
+| **TrueChoice MCP** · An AI agent needs to retrieve product evidence, including its source and coverage gaps. | A TypeScript MCP server with SKU lookup and category search. | [Open the public MCP demo](https://github.com/CorinaSeidl/truechoice-mcp-demo) and run `npm ci && npm test`. The test client discovers the tools, retrieves a synthetic evidence record, runs a search, and checks the missing-record response. |
+| **TrueChoice Pipeline** · An evidence revision needs approval for that specific version before it goes live. | A versioned publication workflow that checks approval before release. | [Watch the two-minute walkthrough](Pipeline_Replay_Walkthrough.mp4?raw=true) or [run the synthetic replay](pipeline.md). See an approved version publish and a revised record with stale approval get rejected. |
 
-**Technical skills demonstrated** · TypeScript, Node.js, Python, SQL and PostgreSQL, REST and OpenAPI, MCP, Next.js, Supabase, Temporal, Playwright, and GitHub Actions.
+The public demos use synthetic inputs. The 85% figure is from the separate PostgreSQL feedback workflow at Church of Ambrosia.
 
 ## More engineering evidence
 
