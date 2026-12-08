@@ -4,7 +4,11 @@
 
 **Technical Chief of Staff · Founder · Hands-on systems builder**
 
+[Portfolio website](https://corinaseidl.com) · [LinkedIn](https://www.linkedin.com/in/corina-seidl/) · [GitHub profile](https://github.com/CorinaSeidl)
+
 I build APIs and workflows that make evidence, approvals, and execution traceable. At TrueChoice Index, I designed the source-linked product record and built the first TypeScript API and MCP server.
+
+My focus is technical business operations: translating operational requirements into auditable workflows, agent-accessible services, and practical internal tools. The projects below show implementation evidence, not just technology lists.
 
 ## Start here
 
