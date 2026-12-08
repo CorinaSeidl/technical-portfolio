@@ -1,0 +1,10 @@
+{
+  "product": "synthetic-oat-001",
+  "channel": "public_page",
+  "claim": {
+    "name": "moisture",
+    "value": 6.2,
+    "unit": "%",
+    "source": { "reference": "fixture-report-01", "page": 2 }
+  }
+}
