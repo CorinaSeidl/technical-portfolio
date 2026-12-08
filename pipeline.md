@@ -1,20 +1,38 @@
-# TrueChoice Pipeline
+# TrueChoice Pipeline architecture walkthrough
 
-TrueChoice Index turns product evidence into source-attributed records for commerce. I designed the product record and provenance model and led the first API and MCP implementation. The pipeline implements evidence and publication rules as deterministic TypeScript functions.
+TrueChoice Index turns product evidence into versioned, source-linked records. I designed the product record and provenance model and led the first API and MCP implementation. This standalone public replay demonstrates a publication decision against an invented record.
 
-## Architecture
+[Watch the two-minute recording](Pipeline_Replay_Walkthrough.mp4?raw=true) · [Read the fixture](https://github.com/CorinaSeidl/technical-portfolio/blob/b33e12bec7c23b0a7be7eaf8f98659acbf74e846/samples/pipeline-replay/fixture.json)
 
-1. A tagged, vendored specification defines schemas and executable conformance cases.
-2. The projection builds a version for specific channels and applies the account's publication exclusions.
-3. A private-identifier check refuses a version whose served bytes would contain restricted identifiers.
-4. The projection keeps source references on permitted facts. The version hash is computed over the canonical served bytes.
+## Run the replay
 
-A consumer can use the version hash to identify the exact output it received. Pinned inputs and explicit timestamps let the same inputs reproduce the same bytes.
+From the repository root with Node.js 22 or later:
 
-## Synthetic walkthrough
+```sh
+node samples/pipeline-replay/replay.mjs
+```
 
-[Download the 40-second walkthrough](TrueChoice_Pipeline_Synthetic_Walkthrough.mp4?raw=true)
+The command prints the input, the accepted publication, the rejected correction, and the replay result. Its assertions stop the run if a stale approval publishes or if two runs disagree.
 
-The recorded run exercises the TypeScript projection with a synthetic publication fixture. Removing its exclusions triggered the identifier gate. With exclusions present, the first version retained source references and matched the expected bytes on repeat projection. The second synthetic record generated a different hash and matched its own expected bytes. The companion [MCP demo](https://github.com/CorinaSeidl/truechoice-mcp-demo) shows how downstream tools retrieve evidence references and gaps.
+## How the record moves
+
+```mermaid
+flowchart TD
+  A["Source-linked fixture"] --> B["Project and hash candidate"]
+  B --> C{"Approval hash matches?"}
+  C -->|Yes| D["Publish version"]
+  C -->|No| E["Reject and keep in review"]
+```
+
+| Step | What the sample shows | Code |
+| --- | --- | --- |
+| Project | The moisture claim retains its report reference and page. The projection emits fields in a fixed order and hashes the resulting bytes with SHA-256. | [Projection](https://github.com/CorinaSeidl/technical-portfolio/blob/b33e12bec7c23b0a7be7eaf8f98659acbf74e846/samples/pipeline-replay/replay.mjs#L7-L16) |
+| Publish | The synthetic reviewer approves the exact version carrying 6.2% moisture. The release gate moves that candidate to published. | [Approval and release](https://github.com/CorinaSeidl/technical-portfolio/blob/b33e12bec7c23b0a7be7eaf8f98659acbf74e846/samples/pipeline-replay/replay.mjs#L18-L29) |
+| Reject | A correction changes the moisture value to 6.4% and produces a new hash. The earlier approval fails the equality check and the new candidate stays in review. | [Correction and assertions](https://github.com/CorinaSeidl/technical-portfolio/blob/b33e12bec7c23b0a7be7eaf8f98659acbf74e846/samples/pipeline-replay/replay.mjs#L31-L38) |
+| Replay | Two runs produce identical outcomes, source references and version hashes. | [Replay assertion](https://github.com/CorinaSeidl/technical-portfolio/blob/b33e12bec7c23b0a7be7eaf8f98659acbf74e846/samples/pipeline-replay/replay.mjs#L54-L56) |
+
+Binding approval to the served bytes makes the review decision specific to what readers will see. A material correction requires another review.
+
+The portfolio replay models one release guard in memory. The broader pipeline uses tagged contracts, publication exclusions, identifier checks and conformance cases. The earlier synthetic fixture demonstrates the identifier gate in the pipeline projection. [Watch the 40-second projection demo](TrueChoice_Pipeline_Synthetic_Walkthrough.mp4?raw=true)
 
 [Back to the technical portfolio](README.md)
